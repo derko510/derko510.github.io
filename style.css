@@ -56,6 +56,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
 #snip .media { background: #000; }
 #calendar .media { background: #f5f2ec; }
 #lamplight .media { background: #12223f; }
+#fujilit .media, #pengwash .media { background: #161616; }
+.desktop .win:not(.max, .sized) > video.media { aspect-ratio: 1.6; object-fit: contain; } /* same shape as the others, so rows line up */
 .live iframe { display: block; width: 100%; height: 100%; min-height: min(600px, 100svh - 120px); border: 0; background: #f4f1ea; }
 .info { padding: 14px 16px 16px; }
 .info > p + p { margin-top: 12px; }

@@ -187,7 +187,9 @@ function goHome(win) {
 }
 function arrange() {
   if (!isDesktop() || touched) return;
-  const [about, stack, snip, calendar, lamplight] = wins;
+  const about = document.getElementById("about");
+  const stack = document.getElementById("stack");
+  const projects = ["calendar", "fujilit", "snip", "lamplight", "pengwash"].map((id) => document.getElementById(id));
   for (const win of wins) {
     win.hidden = false;
     win.classList.remove("max", "sized", "minimized");
@@ -207,42 +209,30 @@ function arrange() {
   const put = (win, x, y, width) => spots.set(win, { x, y, width });
   let used = 0;
 
-  // 1. Calendar-AI large, with Snip Pro above Lamplight beside it
-  let w = largest(wide * 0.36, 290, (s) => tall(snip, s) + GAP + tall(lamplight, s) <= high);
-  if (w) {
-    const big = largest(Math.min(wide - GAP - w, 1560), 400, (c) => tall(calendar, c) <= high);
-    put(calendar, 0, 0, big);
-    put(snip, big + GAP, 0, w);
-    put(lamplight, big + GAP, tall(snip, w) + GAP, w);
-    used = big + GAP + w;
-  }
-  // 2. Tall screens: Calendar-AI on top, the other two below
-  if (!w) {
-    w = largest(wide, 592, (c) => tall(calendar, c) + GAP + Math.max(tall(snip, (c - GAP) / 2), tall(lamplight, (c - GAP) / 2)) <= high);
-    if (w) {
-      const half = (w - GAP) / 2;
-      const y = tall(calendar, w) + GAP;
-      put(calendar, 0, 0, w);
-      put(snip, 0, y, half);
-      put(lamplight, half + GAP, y, half);
-      used = w;
+  // Show as many projects as fit, in whichever grid makes them biggest. The rest wait in the taskbar.
+  const rowsOf = (list, columns) => list.reduce((rows, win, i) => (i % columns ? rows.at(-1).push(win) : rows.push([win]), rows), []);
+  const heights = (rows, each) => rows.map((row) => Math.max(...row.map((win) => tall(win, each))));
+  const total = (list) => list.reduce((sum, h) => sum + h, 0) + GAP * (list.length - 1);
+  let best = { width: 0, columns: 1, rows: [[projects[0]]] };
+  for (let count = projects.length; count > 0 && !best.width; count -= 1) {
+    for (let columns = 1; columns <= count; columns += 1) {
+      const rows = rowsOf(projects.slice(0, count), columns);
+      const width = largest((wide - GAP * (columns - 1)) / columns, Math.max(270, best.width + 1), (each) => total(heights(rows, each)) <= high);
+      if (width) best = { width, columns, rows };
     }
   }
-  // 3. Short screens: all three in a row
-  if (!w) {
-    w = largest((wide - GAP * 2) / 3, 250, (c) => [snip, calendar, lamplight].every((win) => tall(win, c) <= high));
-    if (w) {
-      [calendar, snip, lamplight].forEach((win, i) => put(win, i * (w + GAP), 0, w));
-      used = w * 3 + GAP * 2;
-    }
+  const each = best.width || 260;
+  let y = 0;
+  const tallest = heights(best.rows, each);
+  best.rows.forEach((row, r) => {
+    row.forEach((win, c) => put(win, c * (each + GAP), y, each));
+    y += tallest[r] + GAP;
+  });
+  for (const win of projects) {
+    win.hidden = !spots.has(win);
+    if (win.hidden) put(win, 0, 0, each);
   }
-  // 4. Small screens: one project, the others wait in the taskbar
-  if (!w) {
-    w = largest(wide, 260, (c) => tall(calendar, c) <= high) || 260;
-    for (const win of [calendar, snip, lamplight]) put(win, 0, 0, w);
-    snip.hidden = lamplight.hidden = true;
-    used = w;
-  }
+  used = each * best.columns + GAP * (best.columns - 1);
 
   const left = Math.max(EDGE, Math.round((main.clientWidth - SIDE - GAP - used) / 2));
   const aboutHigh = tall(about, SIDE);
@@ -370,5 +360,5 @@ main.addEventListener("pointerdown", (e) => {
 });
 
 /* Starting order, back to front */
-["calendar", "lamplight", "stack", "snip", "about"].forEach((id) => { document.getElementById(id).style.zIndex = ++stack; });
+["pengwash", "calendar", "fujilit", "lamplight", "stack", "snip", "about"].forEach((id) => { document.getElementById(id).style.zIndex = ++stack; });
 setView(isDesktop());

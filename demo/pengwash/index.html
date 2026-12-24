@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark" />
+    <link rel="icon" href="./assets/logo-C6GANw4C.svg" />
+    <title>Pengwash</title>
+    <script type="module" crossorigin src="./assets/index-CyQCBRFZ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DdUZL3Ph.css">
+    <style>
+      body { display: flex; flex-direction: column; }
+      #root { flex: 1; min-height: 0; }
+      /* In a short window the opening drops its picture and introduction, and the scan button becomes a bar along the bottom. */
+      @media (max-height: 620px) {
+        main:has(> .free-slot fieldset) { padding: 12px; }
+        main > .free-slot:has(fieldset) { overflow: clip; padding: 12px; }
+        main > .free-slot > :has(fieldset) { padding: 16px 20px; }
+        main > .free-slot :is(img, h1 + p):has(~ fieldset) { display: none; }
+        main > .free-slot h1:has(~ fieldset) { margin-bottom: 12px; }
+        main fieldset ~ button { position: sticky; bottom: 12px; width: 100%; box-shadow: 0 0 0 12px var(--c-raised); }
+      }
+      #demo-line { margin: 0; padding: 5px 16px; background: var(--c-panel); color: var(--c-ink); font-size: 13px; line-height: 18px; text-align: center; }
+    </style>
+  </head>
+  <body>
+    <p id="demo-line">Demo with a made-up PC. Nothing is deleted or installed.</p>
+
+    <div id="root"></div>
+  </body>
+</html>

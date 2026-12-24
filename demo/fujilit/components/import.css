@@ -1,0 +1,13 @@
+.icon-btn.fl-imp-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  width: auto;
+  min-width: var(--hit);
+  padding: 0 10px 0 8px;
+  color: var(--label);
+  font: 500 var(--text-body)/var(--lh-body) var(--font-ui);
+  white-space: nowrap;
+}
+@media (max-width: 1039px) { .fl-imp-btn-label { display: none; } .icon-btn.fl-imp-btn { padding: 0; justify-content: center; } }
+@media (max-width: 719px) { .icon-btn.fl-imp-btn { width: 44px; height: 44px; background: var(--window); } }
