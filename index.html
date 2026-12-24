@@ -15,8 +15,8 @@
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" type="image/png" href="./assets/favicon.png" />
     <script>
-      // The page is a plain list by default; big screens get the desktop.
-      if (matchMedia("(min-width: 1000px) and (min-height: 600px)").matches) document.documentElement.className = "desktop";
+      // The page is a plain list by default; big screens with a mouse get the desktop.
+      if (matchMedia("(min-width: 1000px) and (min-height: 600px) and (hover: hover) and (pointer: fine)").matches) document.documentElement.className = "desktop";
     </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -31,7 +31,7 @@
           <h2 id="about-title">About Derrick</h2>
           <div class="controls">
             <button type="button" data-act="min" aria-label="Minimize About Derrick"><svg viewBox="0 0 12 12" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.100" aria-hidden="true"><path d="M1.500 6h9"/></svg></button>
-            <button type="button" data-act="max" aria-label="Maximize About Derrick"><svg viewBox="0 0 12 12" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.100" aria-hidden="true"><path d="M1.500 1.500h9v9h-9z"/></svg></button>
+            <button type="button" data-act="max" aria-label="Maximize About Derrick"><svg viewBox="0 0 12 12" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.100" aria-hidden="true"><path class="i-max" d="M1.500 1.500h9v9h-9z"/><path class="i-restore" d="M1.500 3.500h7v7h-7zM3.500 3.500v-2h7v7h-2"/></svg></button>
             <button type="button" data-act="close" aria-label="Close About Derrick"><svg viewBox="0 0 12 12" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.100" aria-hidden="true"><path d="M1.500 1.500l9 9M10.500 1.500l-9 9"/></svg></button>
           </div>
         </header>
@@ -53,7 +53,7 @@
           <h2 id="stack-title">Tech stack</h2>
           <div class="controls">
             <button type="button" data-act="min" aria-label="Minimize Tech stack"><svg viewBox="0 0 12 12" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.100" aria-hidden="true"><path d="M1.500 6h9"/></svg></button>
-            <button type="button" data-act="max" aria-label="Maximize Tech stack"><svg viewBox="0 0 12 12" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.100" aria-hidden="true"><path d="M1.500 1.500h9v9h-9z"/></svg></button>
+            <button type="button" data-act="max" aria-label="Maximize Tech stack"><svg viewBox="0 0 12 12" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.100" aria-hidden="true"><path class="i-max" d="M1.500 1.500h9v9h-9z"/><path class="i-restore" d="M1.500 3.500h7v7h-7zM3.500 3.500v-2h7v7h-2"/></svg></button>
             <button type="button" data-act="close" aria-label="Close Tech stack"><svg viewBox="0 0 12 12" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.100" aria-hidden="true"><path d="M1.500 1.500l9 9M10.500 1.500l-9 9"/></svg></button>
           </div>
         </header>
@@ -95,7 +95,7 @@
           <h2 id="snip-title">Snip Pro</h2>
           <div class="controls">
             <button type="button" data-act="min" aria-label="Minimize Snip Pro"><svg viewBox="0 0 12 12" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.100" aria-hidden="true"><path d="M1.500 6h9"/></svg></button>
-            <button type="button" data-act="max" aria-label="Maximize Snip Pro"><svg viewBox="0 0 12 12" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.100" aria-hidden="true"><path d="M1.500 1.500h9v9h-9z"/></svg></button>
+            <button type="button" data-act="max" aria-label="Maximize Snip Pro"><svg viewBox="0 0 12 12" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.100" aria-hidden="true"><path class="i-max" d="M1.500 1.500h9v9h-9z"/><path class="i-restore" d="M1.500 3.500h7v7h-7zM3.500 3.500v-2h7v7h-2"/></svg></button>
             <button type="button" data-act="close" aria-label="Close Snip Pro"><svg viewBox="0 0 12 12" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.100" aria-hidden="true"><path d="M1.500 1.500l9 9M10.500 1.500l-9 9"/></svg></button>
           </div>
         </header>
@@ -111,7 +111,7 @@
           <h2 id="calendar-title">Calendar-AI</h2>
           <div class="controls">
             <button type="button" data-act="min" aria-label="Minimize Calendar-AI"><svg viewBox="0 0 12 12" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.100" aria-hidden="true"><path d="M1.500 6h9"/></svg></button>
-            <button type="button" data-act="max" aria-label="Maximize Calendar-AI"><svg viewBox="0 0 12 12" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.100" aria-hidden="true"><path d="M1.500 1.500h9v9h-9z"/></svg></button>
+            <button type="button" data-act="max" aria-label="Maximize Calendar-AI"><svg viewBox="0 0 12 12" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.100" aria-hidden="true"><path class="i-max" d="M1.500 1.500h9v9h-9z"/><path class="i-restore" d="M1.500 3.500h7v7h-7zM3.500 3.500v-2h7v7h-2"/></svg></button>
             <button type="button" data-act="close" aria-label="Close Calendar-AI"><svg viewBox="0 0 12 12" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.100" aria-hidden="true"><path d="M1.500 1.500l9 9M10.500 1.500l-9 9"/></svg></button>
           </div>
         </header>
@@ -120,7 +120,7 @@
         </div>
         <div class="info">
           <p>Ask your Google Calendar anything in plain English. It checks with you before it changes an event.</p>
-          <p class="links"><button class="primary" type="button" data-live="https://derricks-calendar-ai.vercel.app/?demo" data-title="Calendar-AI demo">Run it here</button><a href="https://derricks-calendar-ai.vercel.app/?demo">Open the demo</a><a href="https://github.com/derko510/Calendar-AI">Code</a></p>
+          <p class="links"><a class="primary" href="https://derricks-calendar-ai.vercel.app/?demo" data-live data-title="Calendar-AI demo">Run it here</a><a class="page" href="https://derricks-calendar-ai.vercel.app/?demo">Open the demo</a><a href="https://github.com/derko510/Calendar-AI">Code</a></p>
         </div>
       </section>
       <section class="win" id="lamplight" aria-labelledby="lamplight-title">
@@ -129,7 +129,7 @@
           <h2 id="lamplight-title">Lamplight</h2>
           <div class="controls">
             <button type="button" data-act="min" aria-label="Minimize Lamplight"><svg viewBox="0 0 12 12" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.100" aria-hidden="true"><path d="M1.500 6h9"/></svg></button>
-            <button type="button" data-act="max" aria-label="Maximize Lamplight"><svg viewBox="0 0 12 12" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.100" aria-hidden="true"><path d="M1.500 1.500h9v9h-9z"/></svg></button>
+            <button type="button" data-act="max" aria-label="Maximize Lamplight"><svg viewBox="0 0 12 12" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.100" aria-hidden="true"><path class="i-max" d="M1.500 1.500h9v9h-9z"/><path class="i-restore" d="M1.500 3.500h7v7h-7zM3.500 3.500v-2h7v7h-2"/></svg></button>
             <button type="button" data-act="close" aria-label="Close Lamplight"><svg viewBox="0 0 12 12" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.100" aria-hidden="true"><path d="M1.500 1.500l9 9M10.500 1.500l-9 9"/></svg></button>
           </div>
         </header>
@@ -138,7 +138,7 @@
         </div>
         <div class="info">
           <p>A book reader that reads aloud and follows along on the page, with AI voices that run on your own PC.</p>
-          <p class="links"><button class="primary" type="button" data-live="./demo/lamplight/index.html" data-title="Lamplight demo">Listen here</button><a href="https://github.com/derko510/ebook-reader">Code</a></p>
+          <p class="links"><a class="primary" href="./demo/lamplight/index.html" data-live data-title="Lamplight demo">Listen here</a><a href="https://github.com/derko510/ebook-reader">Code</a></p>
         </div>
       </section>
     </main>
