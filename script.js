@@ -26,8 +26,10 @@ function refresh() {
 }
 function raise(win) {
   leaving.get(win)?.();
-  const back = win.hidden && win.classList.contains("minimized");
+  const opening = win.hidden;
+  const back = opening && win.classList.contains("minimized");
   win.hidden = false;
+  if (opening) keepInView(win);
   win.classList.remove("minimized");
   if (back && isDesktop() && !calm.matches) win.animate([toTask(win), { transformOrigin: "0 0", transform: "none", opacity: 1 }], { duration: 220, easing: "cubic-bezier(0.2, 0.8, 0.2, 1)" });
   if (!win.classList.contains("front")) win.style.zIndex = ++stack;
@@ -52,9 +54,17 @@ function minimize(win) {
   win.classList.add("minimized");
   hide(win, toTask(win));
 }
+// A running demo can make a window taller than its tile, so slide it up until it fits
+function keepInView(win) {
+  if (!isDesktop() || win.hidden || win.classList.contains("max")) return;
+  const over = win.offsetTop + win.offsetHeight - main.clientHeight;
+  if (over > 0) win.style.top = `${Math.max(0, win.offsetTop - over)}px`;
+}
+
 function setMax(win, on, animate = false) {
   const a = win.getBoundingClientRect();
   win.classList.toggle("max", on);
+  if (!on) keepInView(win);
   if (animate && !calm.matches) {
     const b = win.getBoundingClientRect();
     win.animate([
@@ -81,8 +91,7 @@ for (const win of wins) {
   win.querySelector('[data-act="close"]').addEventListener("click", () => {
     hide(win, { transformOrigin: "50% 50%", transform: "scale(0.95)", opacity: 0 }, () => {
       setMax(win, false);
-      win.classList.remove("sized");
-      for (const p of ["left", "top", "bottom", "width", "height"]) win.style[p] = "";
+      goHome(win);
     });
   });
   bar.addEventListener("dblclick", (e) => {
@@ -165,6 +174,99 @@ function track(el, down, move, done = () => {}) {
   el.addEventListener("pointercancel", end, { signal: stop.signal });
 }
 
+/* Opening layout: tile the windows so none overlap, using the biggest arrangement that fits.
+   It follows the browser's size until the visitor moves, resizes, opens or closes something. */
+const EDGE = 14;
+const GAP = 12;
+const SIDE = 372;
+let touched = false;
+const home = new Map();
+function goHome(win) {
+  win.classList.remove("sized");
+  for (const p of ["left", "top", "bottom", "width", "height"]) win.style[p] = home.get(win)?.[p] ?? "";
+}
+function arrange() {
+  if (!isDesktop() || touched) return;
+  const [about, stack, snip, calendar, lamplight] = wins;
+  for (const win of wins) {
+    win.hidden = false;
+    win.classList.remove("max", "sized", "minimized");
+    for (const p of ["left", "top", "bottom", "height"]) win.style[p] = "";
+  }
+  const high = main.clientHeight - EDGE * 2;
+  const wide = main.clientWidth - EDGE * 2 - SIDE - GAP;
+  const tall = (win, width) => {
+    win.style.width = `${width}px`;
+    return win.offsetHeight;
+  };
+  const largest = (max, min, fits) => {
+    for (let w = Math.floor(max); w >= min; w -= 6) if (fits(w)) return w;
+    return 0;
+  };
+  const spots = new Map();
+  const put = (win, x, y, width) => spots.set(win, { x, y, width });
+  let used = 0;
+
+  // 1. Calendar-AI large, with Snip Pro above Lamplight beside it
+  let w = largest(wide * 0.36, 290, (s) => tall(snip, s) + GAP + tall(lamplight, s) <= high);
+  if (w) {
+    const big = largest(Math.min(wide - GAP - w, 1560), 400, (c) => tall(calendar, c) <= high);
+    put(calendar, 0, 0, big);
+    put(snip, big + GAP, 0, w);
+    put(lamplight, big + GAP, tall(snip, w) + GAP, w);
+    used = big + GAP + w;
+  }
+  // 2. Tall screens: Calendar-AI on top, the other two below
+  if (!w) {
+    w = largest(wide, 592, (c) => tall(calendar, c) + GAP + Math.max(tall(snip, (c - GAP) / 2), tall(lamplight, (c - GAP) / 2)) <= high);
+    if (w) {
+      const half = (w - GAP) / 2;
+      const y = tall(calendar, w) + GAP;
+      put(calendar, 0, 0, w);
+      put(snip, 0, y, half);
+      put(lamplight, half + GAP, y, half);
+      used = w;
+    }
+  }
+  // 3. Short screens: all three in a row
+  if (!w) {
+    w = largest((wide - GAP * 2) / 3, 250, (c) => [snip, calendar, lamplight].every((win) => tall(win, c) <= high));
+    if (w) {
+      [calendar, snip, lamplight].forEach((win, i) => put(win, i * (w + GAP), 0, w));
+      used = w * 3 + GAP * 2;
+    }
+  }
+  // 4. Small screens: one project, the others wait in the taskbar
+  if (!w) {
+    w = largest(wide, 260, (c) => tall(calendar, c) <= high) || 260;
+    for (const win of [calendar, snip, lamplight]) put(win, 0, 0, w);
+    snip.hidden = lamplight.hidden = true;
+    used = w;
+  }
+
+  const left = Math.max(EDGE, Math.round((main.clientWidth - SIDE - GAP - used) / 2));
+  const aboutHigh = tall(about, SIDE);
+  const stackHigh = tall(stack, SIDE);
+  const room = aboutHigh + GAP + stackHigh <= high;
+  let bottom = room ? aboutHigh + GAP + stackHigh : aboutHigh;
+  for (const [win, spot] of spots) if (!win.hidden) bottom = Math.max(bottom, spot.y + tall(win, spot.width));
+  const top = Math.max(EDGE, Math.round((main.clientHeight - bottom) / 2));
+  home.set(about, { left: `${left}px`, top: `${top}px`, width: `${SIDE}px` });
+  home.set(stack, { left: `${left}px`, top: `${room ? top + aboutHigh + GAP : Math.max(0, main.clientHeight - EDGE - stackHigh)}px`, width: `${SIDE}px` });
+  for (const [win, { x, y, width }] of spots) home.set(win, { left: `${left + SIDE + GAP + x}px`, top: `${top + y}px`, width: `${width}px` });
+  stack.hidden = !room;
+  wins.forEach(goHome);
+  refresh();
+}
+document.addEventListener("pointerdown", (e) => {
+  if (isDesktop() && e.target.closest(".win, [data-win]")) touched = true;
+}, true);
+document.addEventListener("keydown", (e) => {
+  if (isDesktop() && (e.key === "Enter" || e.key === " ") && e.target.closest(".win, [data-win]")) touched = true;
+}, true);
+addEventListener("resize", arrange);
+document.fonts.ready.then(arrange);
+
 /* Taskbar */
 for (const task of tasks) {
   task.addEventListener("click", (e) => {
@@ -182,6 +284,7 @@ function setView(desktop) {
   for (const done of [...leaving.values()]) done();
   if (!desktop) wins.forEach((win) => { win.hidden = false; win.classList.remove("minimized"); setMax(win, false); });
   refresh();
+  arrange();
 }
 view.addEventListener("click", () => {
   setView(!isDesktop());
@@ -219,6 +322,7 @@ function launch(win) {
   frame.src = link.href;
   frame.title = link.dataset.title;
   win.querySelector(".live").replaceChildren(frame);
+  keepInView(win);
   link.remove();
   frame.focus({ preventScroll: true });
 }
@@ -267,5 +371,4 @@ main.addEventListener("pointerdown", (e) => {
 
 /* Starting order, back to front */
 ["calendar", "lamplight", "stack", "snip", "about"].forEach((id) => { document.getElementById(id).style.zIndex = ++stack; });
-if (isDesktop() && innerHeight < 860) document.getElementById("stack").hidden = true; // no room beside About
 setView(isDesktop());

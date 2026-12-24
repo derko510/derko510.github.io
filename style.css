@@ -123,11 +123,6 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .desktop .bar { cursor: default; user-select: none; touch-action: none; }
 .desktop .win:not(.front) .bar { background: var(--window); }
 .desktop .win:not(.front) .bar h2 { color: var(--dim); }
-.desktop #about { left: 3.5%; top: 3%; width: 372px; }
-.desktop #stack { left: 3.5%; bottom: 2%; width: 372px; }
-.desktop #calendar { left: 34%; top: 5%; width: min(47vw, 84vh); }
-.desktop #snip { left: calc(3.5% + 388px); bottom: 3%; width: min(29vw, 49vh); }
-.desktop #lamplight { left: 63%; bottom: 6%; width: min(33vw, 58vh); }
 .desktop .win.max { inset: 0 !important; width: 100% !important; height: auto !important; border: 0; border-radius: 0; }
 .desktop .live iframe { min-height: min(440px, 100svh - 300px); } /* leaves room for the title bar */
 .desktop .win.max > .media { flex: 1; min-height: 0; object-fit: contain; }
