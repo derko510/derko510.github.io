@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#22406E"/><stop offset="1" stop-color="#0D1A31"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="256" cy="168" r="230" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#F6C55A" stop-opacity=".75"/>
+      <stop offset=".35" stop-color="#E9B44C" stop-opacity=".34"/>
+      <stop offset="1" stop-color="#E3B04B" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="pageL" x1="1" y1="0" x2="0" y2="0">
+      <stop offset="0" stop-color="#C9D6EA"/><stop offset=".25" stop-color="#F3F6FB"/><stop offset="1" stop-color="#FFFFFF"/>
+    </linearGradient>
+    <linearGradient id="pageR" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#C9D6EA"/><stop offset=".25" stop-color="#F3F6FB"/><stop offset="1" stop-color="#FFFFFF"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="116" fill="url(#bg)"/>
+  <g transform="translate(0 0) scale(1)">
+    <rect x="-256" y="-256" width="1024" height="1024" fill="url(#glow)"/>
+    <circle cx="256" cy="150" r="30" fill="#FBE3A6"/>
+    <circle cx="256" cy="150" r="18" fill="#FFF6DD"/>
+    <path d="M256 268 C214 238 150 232 92 250 L92 404 C150 386 214 392 256 424 Z" fill="url(#pageL)"/>
+    <path d="M256 268 C298 238 362 232 420 250 L420 404 C362 386 298 392 256 424 Z" fill="url(#pageR)"/>
+    <path d="M256 268 L256 424" stroke="#9FB2CF" stroke-width="4"/>
+    <g fill="none" stroke-linecap="round" stroke-width="11">
+      <path d="M284 292 C318 276 360 272 392 280" stroke="#E3B04B" stroke-opacity=".9"/>
+      <path d="M284 322 C318 306 360 302 392 310" stroke="#B8C6DC"/>
+      <path d="M284 352 C318 336 360 332 392 340" stroke="#B8C6DC"/>
+      <path d="M228 292 C194 276 152 272 120 280" stroke="#B8C6DC"/>
+      <path d="M228 322 C194 306 152 302 120 310" stroke="#B8C6DC"/>
+      <path d="M228 352 C194 336 152 332 120 340" stroke="#B8C6DC"/>
+    </g>
+  </g>
+</svg>

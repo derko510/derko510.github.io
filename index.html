@@ -1,262 +1,162 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="list">
   <head>
     <meta charset="UTF-8" />
-    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Derrick Ko</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Derrick Ko, software and systems engineer</title>
+    <meta name="description" content="Derrick Ko is a software and systems engineer who builds desktop apps and AI tools." />
+    <meta name="theme-color" content="#060a1a" />
+    <link rel="canonical" href="https://derko510.github.io/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://derko510.github.io/" />
+    <meta property="og:title" content="Derrick Ko" />
+    <meta property="og:description" content="Derrick Ko is a software and systems engineer who builds desktop apps and AI tools." />
+    <meta property="og:image" content="https://derko510.github.io/assets/share.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/png" href="./assets/favicon.png" />
+    <script>
+      // The page is a plain list by default; big screens get the desktop.
+      if (matchMedia("(min-width: 1000px) and (min-height: 600px)").matches) document.documentElement.className = "desktop";
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400..700&display=swap" />
     <link rel="stylesheet" href="./style.css" />
-    <script
-      src="https://kit.fontawesome.com/492fd5106e.js"
-      crossorigin="anonymous"
-    ></script>
-    <link rel="icon" href="./assets/logo.png" />
   </head>
   <body>
-    <section id="about-me">
-      <nav>
-        <div class="personal__logo">Derrick Ko</div>
-        <ul class="nav__link--list">
-          <li class="nav__link">
-            <a
-              href="#languages"
-              class="nav__link--anchor link__hover-effect link__hover-effect--black"
-              >Languages</a
-            >
-          </li>
-          <li class="nav__link">
-            <a
-              href="#projects"
-              class="nav__link--anchor link__hover-effect link__hover-effect--black"
-              >Projects</a
-            >
-          </li>
-          <li class="nav__link">
-            <a
-              href="mailto:derrick.ko510@gmail.com"
-              class="nav__link--anchor nav__link--anchor-primary"
-              >Contact</a
-            >
-          </li>
-        </ul>
-      </nav>
-      <div class="flex flex-1">
-        <div class="about-me__info row">
-          <div class="about-me__info--container">
-            <figure class="about-me__picture--mask">
-              <img
-                src="./assets/me.png"
-                alt="Picture of Me"
-                class="about-me__picture"
-              />
-            </figure>
-            <h1 class="about-me__info--title">
-              Hey! I'm <span class="text--blue">Derrick Ko</span>&nbsp;<span
-                class="wave"
-                >👋</span
-              >
-            </h1>
-            <p class="about-me__info--para">
-              I'm a self taught
-              <strong class="text--blue">Frontend Developer</strong>
-              who aspires to reach the top tech companies
-            </p>
-            <div class="about-me__links">
-              <a
-                href="https://www.linkedin.com/in/derrick-ko/"
-                class="about-me__link"
-              >
-                <i class="fa-brands fa-linkedin-in"></i>
-              </a>
-              <a href="https://github.com/derko510" class="about-me__link">
-                <i class="fa-brands fa-github"></i>
-              </a>
-              <a
-                href="mailto: derrick.ko510@gmail.com"
-                class="about-me__link"
-              >
-                <i class="fa-solid fa-envelope"></i>
-              </a>
-            </div>
+    <main>
+      <section class="win" id="about" aria-labelledby="about-title">
+        <header class="bar">
+          <img src="./assets/derrick.webp" alt="" width="18" height="18" />
+          <h2 id="about-title">About Derrick</h2>
+          <div class="controls">
+            <button type="button" data-act="min" aria-label="Minimize About Derrick"><svg viewBox="0 0 12 12" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.100" aria-hidden="true"><path d="M1.500 6h9"/></svg></button>
+            <button type="button" data-act="max" aria-label="Maximize About Derrick"><svg viewBox="0 0 12 12" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.100" aria-hidden="true"><path d="M1.500 1.500h9v9h-9z"/></svg></button>
+            <button type="button" data-act="close" aria-label="Close About Derrick"><svg viewBox="0 0 12 12" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.100" aria-hidden="true"><path d="M1.500 1.500l9 9M10.500 1.500l-9 9"/></svg></button>
           </div>
-          <figure class="about-me__img--container">
-            <img
-              src="./assets/undraw_building_websites.svg"
-              class="about-me__img"
-              alt=""
-            />
-          </figure>
+        </header>
+        <div class="about">
+          <img class="me" src="./assets/derrick.webp" width="400" height="400" alt="Derrick Ko" />
+          <h1>Hi, I'm Derrick. I build the tools I wish I already had.</h1>
+          <p>I'm a software engineer, and a systems engineer at Arch Capital Group. I recently finished my master's in computer science at Georgia Tech, focused on AI.</p>
+          <p class="links">
+            <a href="https://github.com/derko510"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.1c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.9 1.2 1.9 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.500 11.500 0 0 1 6 0c2.300-1.500 3.300-1.200 3.300-1.200.7 1.700.2 2.900.1 3.200.8.8 1.200 1.900 1.200 3.200 0 4.600-2.800 5.600-5.500 5.900.4.4.8 1.100.8 2.200v3.300c0 .3.2.7.8.6A12 12 0 0 0 12 .5z"/></svg>GitHub</a>
+            <a href="https://www.linkedin.com/in/derrick-ko/"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M20.500 2h-17A1.500 1.500 0 0 0 2 3.500v17A1.500 1.500 0 0 0 3.500 22h17a1.500 1.500 0 0 0 1.500-1.500v-17A1.500 1.500 0 0 0 20.500 2zM8 19H5V9.500h3zM6.500 8.200a1.700 1.700 0 1 1 0-3.500 1.700 1.700 0 0 1 0 3.500zM19 19h-3v-4.700c0-1.100 0-2.600-1.600-2.600s-1.800 1.200-1.800 2.500V19h-3V9.500h2.800v1.300a3.100 3.100 0 0 1 2.800-1.500c3 0 3.600 2 3.600 4.500z"/></svg>LinkedIn</a>
+            <a href="mailto:derrick.ko510@gmail.com"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M3 5h18a1 1 0 0 1 1 1v.6l-10 6.200L2 6.600V6a1 1 0 0 1 1-1zm-1 4v9a1 1 0 0 0 1 1h18a1 1 0 0 0 1-1V9l-10 6.200z"/></svg>Email</a>
+          </p>
+          <p class="hint">Move and resize the windows, or drag across the wallpaper to take a snip.</p>
         </div>
-      </div>
-    </section>
-    <section id="languages">
-      <div class="container">
-        <div class="row">
-          <h1 class="section__title">
-            This is my <span class="text--blue">technology stack</span>
-          </h1>
-          <div class="language__list">
-            <div class="language">
-              <figure class="language__img--wrapper">
-                <img
-                  src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/38/HTML5_Badge.svg/240px-HTML5_Badge.svg.png"
-                  alt=""
-                  class="language__img"
-                />
-              </figure>
-              <span class="language__name">HTML</span>
-            </div>
-            <div class="language">
-              <figure class="language__img--wrapper">
-                <img
-                  src="https://cdn.iconscout.com/icon/free/png-256/css-131-722685.png"
-                  alt=""
-                  class="language__img"
-                />
-              </figure>
-              <span class="language__name">CSS</span>
-            </div>
-            <div class="language">
-              <figure class="language__img--wrapper">
-                <img
-                  src="https://upload.wikimedia.org/wikipedia/commons/1/18/C_Programming_Language.svg"
-                  alt=""
-                  class="language__img"
-                />
-              </figure>
-              <span class="language__name">C</span>
-            </div>
-            <div class="language">
-              <figure class="language__img--wrapper">
-                <img
-                  src="https://upload.wikimedia.org/wikipedia/commons/1/18/ISO_C%2B%2B_Logo.svg"
-                  alt=""
-                  class="language__img"
-                />
-              </figure>
-              <span class="language__name">C++</span>
-            </div>
-            <div class="language">
-              <figure class="language__img--wrapper">
-                <img
-                  src="https://upload.wikimedia.org/wikipedia/commons/c/c3/Python-logo-notext.svg"
-                  alt=""
-                  class="language__img"
-                />
-              </figure>
-              <span class="language__name">Python</span>
+      </section>
+      <section class="win" id="stack" aria-labelledby="stack-title">
+        <header class="bar">
+          <img src="./assets/icon-stack.svg" alt="" width="18" height="18" />
+          <h2 id="stack-title">Tech stack</h2>
+          <div class="controls">
+            <button type="button" data-act="min" aria-label="Minimize Tech stack"><svg viewBox="0 0 12 12" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.100" aria-hidden="true"><path d="M1.500 6h9"/></svg></button>
+            <button type="button" data-act="max" aria-label="Maximize Tech stack"><svg viewBox="0 0 12 12" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.100" aria-hidden="true"><path d="M1.500 1.500h9v9h-9z"/></svg></button>
+            <button type="button" data-act="close" aria-label="Close Tech stack"><svg viewBox="0 0 12 12" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.100" aria-hidden="true"><path d="M1.500 1.500l9 9M10.500 1.500l-9 9"/></svg></button>
           </div>
-          <div class="language">
-            <figure class="language__img--wrapper">
-              <img
-                src="https://upload.wikimedia.org/wikipedia/en/3/30/Java_programming_language_logo.svg"
-                alt=""
-                class="language__img"
-              />
-            </figure>
-            <span class="language__name">Java</span>
-          </div>
-          <div class="language">
-            <figure class="language__img--wrapper">
-              <img
-                src="https://cdn.worldvectorlogo.com/logos/javascript-1.svg"
-                alt=""
-                class="language__img"
-              />
-            </figure>
-            <span class="language__name">JavaScript</span>
-          </div>
-          <div class="language">
-            <figure class="language__img--wrapper">
-              <img
-                src="https://miro.medium.com/v2/resize:fit:720/format:webp/1*rOzoncElqdqIAThTj8Idgg.png"
-                alt=""
-                class="language__img"
-              />
-            </figure>
-            <span class="language__name">SQL</span>
-          </div>
-        </div>
-    </section>
-    <section id="projects">
-      <div class="container">
-        <div class="row">
-          <h1 class="section__title">
-            Here are some of my <span class="text--blue">Projects</span>
-          </h1>
-          <ul class="project__list">
-            <li class="project" onclick="toggleProjectHighlight(this)">
-              <div class="project__wrapper">
-                <img src="./assets/Logo_of_Twitter.svg" class="project__img" alt="" />
-                <div class="project__description">
-                  <h3 class="project__description--title">Twitter Clone</h3>
-                  <h4 class="project__description--sub-title">ReactJS, CSS, Firebase</h4>
-                  <p class="project__description--para">
-                    A clone of twitter with similar functionality of tweeting. It uses OAuth to verify Google logins, and data storage of tweets using firebase. 
-                  </p>
-                  <div class="project__description--links">
-                    <a
-                      href="https://github.com/derko510/twitter-clone"
-                      class="project__description--link"
-                      target="_blank"
-                      rel="noreferrer"
-                    >
-                      <i class="fab fa-github"></i>
-                    </a>
-                    <a
-                      href="https://twitter-clone-ebfce.web.app/"
-                      class="project__description--link"
-                      target="_blank"
-                      rel="noreferrer"
-                    >
-                      <i class="fas fa-link"></i>
-                    </a>
-                  </div>
-                </div>
-              </div>
-            </li>
+        </header>
+        <div class="stack">
+          <h3>Languages</h3>
+          <ul>
+            <li><img src="./assets/stack/typescript.svg" alt="" width="16" height="16" />TypeScript</li>
+            <li><img src="./assets/stack/javascript.svg" alt="" width="16" height="16" />JavaScript</li>
+            <li><img src="./assets/stack/python.svg" alt="" width="16" height="16" />Python</li>
+            <li><img src="./assets/stack/rust.svg" alt="" width="16" height="16" class="mono" />Rust</li>
+            <li><img src="./assets/stack/csharp.svg" alt="" width="16" height="16" />C#</li>
+            <li><img src="./assets/stack/cplusplus.svg" alt="" width="16" height="16" />C++</li>
+            <li><img src="./assets/stack/java.svg" alt="" width="16" height="16" />Java</li>
+          </ul>
+          <h3>Apps and data</h3>
+          <ul>
+            <li><img src="./assets/stack/react.svg" alt="" width="16" height="16" />React</li>
+            <li><img src="./assets/stack/nextjs.svg" alt="" width="16" height="16" class="mono" />Next.js</li>
+            <li><img src="./assets/stack/tailwindcss.svg" alt="" width="16" height="16" />Tailwind</li>
+            <li><img src="./assets/stack/nodejs.svg" alt="" width="16" height="16" />Node.js</li>
+            <li><img src="./assets/stack/fastapi.svg" alt="" width="16" height="16" />FastAPI</li>
+            <li><img src="./assets/stack/postgresql.svg" alt="" width="16" height="16" />PostgreSQL</li>
+            <li><img src="./assets/stack/tauri.svg" alt="" width="16" height="16" />Tauri</li>
+          </ul>
+          <h3>AI and systems</h3>
+          <ul>
+            <li><img src="./assets/stack/claude.svg" alt="" width="16" height="16" />Claude API</li>
+            <li><img src="./assets/stack/pytorch.svg" alt="" width="16" height="16" />PyTorch</li>
+            <li><img src="./assets/stack/docker.svg" alt="" width="16" height="16" />Docker</li>
+            <li><img src="./assets/stack/linux.svg" alt="" width="16" height="16" />Linux</li>
+            <li><img src="./assets/stack/windows11.svg" alt="" width="16" height="16" />Windows APIs</li>
+            <li><img src="./assets/stack/githubactions.svg" alt="" width="16" height="16" />GitHub Actions</li>
           </ul>
         </div>
-      </div>
-    </section>
-    <footer>
-      <div class="row footer__row">
-        <a class="footer__anchor" href="#">
-          <figure class="footer__logo">
-            <img src="./assets/logo.png" class="footer__logo--img" alt="" />
-          </figure>
-          <span class="footer__logo--popper">
-            Top
-            <i class="fas fa-arrow-up"></i>
-          </span>
-        </a>
-        <div class="footer__social--list">
-          <a
-            href="https://github.com/derko510"
-            class="footer__social--link link__hover-effect link__hover-effect--white"
-            target="_blank"
-            >Github</a
-          >
-          <a
-            href="https://www.linkedin.com/in/derrick-ko/"
-            class="footer__social--link link__hover-effect link__hover-effect--white"
-            target="_blank"
-            >LinkedIn</a
-          >
-          <a
-            href="mailto:derrick.ko510@gmail.com"
-            class="footer__social--link link__hover-effect link__hover-effect--white"
-            target="_blank"
-            >Email</a
-          >
+      </section>
+      <section class="win" id="snip" aria-labelledby="snip-title">
+        <header class="bar">
+          <img src="./assets/icon-snip-pro.png" alt="" width="18" height="18" />
+          <h2 id="snip-title">Snip Pro</h2>
+          <div class="controls">
+            <button type="button" data-act="min" aria-label="Minimize Snip Pro"><svg viewBox="0 0 12 12" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.100" aria-hidden="true"><path d="M1.500 6h9"/></svg></button>
+            <button type="button" data-act="max" aria-label="Maximize Snip Pro"><svg viewBox="0 0 12 12" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.100" aria-hidden="true"><path d="M1.500 1.500h9v9h-9z"/></svg></button>
+            <button type="button" data-act="close" aria-label="Close Snip Pro"><svg viewBox="0 0 12 12" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.100" aria-hidden="true"><path d="M1.500 1.500l9 9M10.500 1.500l-9 9"/></svg></button>
+          </div>
+        </header>
+        <video class="media" muted loop playsinline preload="metadata" poster="./assets/snip-pro.webp" width="1000" height="754" aria-label="Snip Pro demo: taking a snip, then marking it up"><source src="./assets/snip-pro.mp4" type="video/mp4" /></video>
+        <div class="info">
+          <p>A Windows screenshot tool written in Rust. It's ready in 72 ms, where the built-in one takes 294.</p>
+          <p class="links"><a class="primary" href="https://snip-pro.vercel.app">Get Snip Pro</a><a href="https://github.com/derko510/snip-pro">Code</a></p>
         </div>
-        <div class="footer__copyright">
-          Copyright © <span id="year"></span> Derrick Ko
+      </section>
+      <section class="win" id="calendar" aria-labelledby="calendar-title">
+        <header class="bar">
+          <img src="./assets/icon-calendar-ai.png" alt="" width="18" height="18" />
+          <h2 id="calendar-title">Calendar-AI</h2>
+          <div class="controls">
+            <button type="button" data-act="min" aria-label="Minimize Calendar-AI"><svg viewBox="0 0 12 12" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.100" aria-hidden="true"><path d="M1.500 6h9"/></svg></button>
+            <button type="button" data-act="max" aria-label="Maximize Calendar-AI"><svg viewBox="0 0 12 12" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.100" aria-hidden="true"><path d="M1.500 1.500h9v9h-9z"/></svg></button>
+            <button type="button" data-act="close" aria-label="Close Calendar-AI"><svg viewBox="0 0 12 12" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.100" aria-hidden="true"><path d="M1.500 1.500l9 9M10.500 1.500l-9 9"/></svg></button>
+          </div>
+        </header>
+        <div class="media live">
+          <video muted loop playsinline preload="metadata" poster="./assets/calendar-ai.webp" width="1600" height="1000" aria-label="Calendar-AI demo: asking when the next interview is, then adding a gym session by typing it"><source src="./assets/calendar-ai.mp4" type="video/mp4" /></video>
         </div>
+        <div class="info">
+          <p>Ask your Google Calendar anything in plain English. It checks with you before it changes an event.</p>
+          <p class="links"><button class="primary" type="button" data-live="https://derricks-calendar-ai.vercel.app/?demo" data-title="Calendar-AI demo">Run it here</button><a href="https://derricks-calendar-ai.vercel.app/?demo">Open the demo</a><a href="https://github.com/derko510/Calendar-AI">Code</a></p>
+        </div>
+      </section>
+      <section class="win" id="lamplight" aria-labelledby="lamplight-title">
+        <header class="bar">
+          <img src="./assets/icon-lamplight.png" alt="" width="18" height="18" />
+          <h2 id="lamplight-title">Lamplight</h2>
+          <div class="controls">
+            <button type="button" data-act="min" aria-label="Minimize Lamplight"><svg viewBox="0 0 12 12" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.100" aria-hidden="true"><path d="M1.500 6h9"/></svg></button>
+            <button type="button" data-act="max" aria-label="Maximize Lamplight"><svg viewBox="0 0 12 12" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.100" aria-hidden="true"><path d="M1.500 1.500h9v9h-9z"/></svg></button>
+            <button type="button" data-act="close" aria-label="Close Lamplight"><svg viewBox="0 0 12 12" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.100" aria-hidden="true"><path d="M1.500 1.500l9 9M10.500 1.500l-9 9"/></svg></button>
+          </div>
+        </header>
+        <div class="media live">
+          <video muted loop playsinline preload="metadata" poster="./assets/lamplight.webp" width="1600" height="1000" aria-label="Lamplight demo: reading Alice's Adventures in Wonderland, highlighting each sentence as it's spoken"><source src="./assets/lamplight.mp4" type="video/mp4" /></video>
+        </div>
+        <div class="info">
+          <p>A book reader that reads aloud and follows along on the page, with AI voices that run on your own PC.</p>
+          <p class="links"><button class="primary" type="button" data-live="./demo/lamplight/index.html" data-title="Lamplight demo">Listen here</button><a href="https://github.com/derko510/ebook-reader">Code</a></p>
+        </div>
+      </section>
+    </main>
+    <footer class="taskbar">
+      <nav aria-label="Windows">
+        <a href="#about" data-win="about"><img src="./assets/derrick.webp" alt="" width="24" height="24" /><span>About</span></a>
+        <a href="#stack" data-win="stack"><img src="./assets/icon-stack.svg" alt="" width="24" height="24" /><span>Tech stack</span></a>
+        <a href="#snip" data-win="snip"><img src="./assets/icon-snip-pro.png" alt="" width="24" height="24" /><span>Snip Pro</span></a>
+        <a href="#calendar" data-win="calendar"><img src="./assets/icon-calendar-ai.png" alt="" width="24" height="24" /><span>Calendar-AI</span></a>
+        <a href="#lamplight" data-win="lamplight"><img src="./assets/icon-lamplight.png" alt="" width="24" height="24" /><span>Lamplight</span></a>
+      </nav>
+      <div class="tray">
+        <button type="button" id="view">View as list</button>
+        <time id="clock"></time>
       </div>
     </footer>
-    <script>
-      document.getElementById('year').textContent = new Date().getFullYear();
-    </script>
+    <div id="snip-box" hidden><output></output></div>
+    <p id="toast" role="status" hidden></p>
+    <script src="./script.js"></script>
   </body>
 </html>
